@@ -256,6 +256,16 @@ class FloatingToolbar {
         this.#uiManager.highlightSelection("floating_button");
       }
     );
+    // 我自己添加的按钮，用于触发AI分析功能
+    this.#makeButton(
+      "aiAssistantButton",
+      "pdfjs-ai-floating-button",
+      "pdfjs-ai-floating-button-label",
+      () => {
+        // 发送消息到父窗口（Vue 应用）
+        this.#uiManager.sendMessageToVue();
+      }
+    );
 
     return editToolbar;
   }

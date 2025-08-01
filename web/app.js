@@ -198,6 +198,7 @@ const PDFViewerApplication = {
 
     // Ensure that `Preferences`, and indirectly `AppOptions`, have initialized
     // before creating e.g. the various viewer components.
+    console.log("初始化：",appConfig);
     try {
       await this.preferences.initializedPromise;
     } catch (ex) {
@@ -580,9 +581,12 @@ const PDFViewerApplication = {
       );
     }
 
+    console.log("1 annotationEditorParams: ", appConfig.annotationEditorParams)
     if (appConfig.annotationEditorParams) {
+      console.log("2 annotationEditorMode: ", annotationEditorMode)
       if (annotationEditorMode !== AnnotationEditorType.DISABLE) {
         const editorSignatureButton = appConfig.toolbar?.editorSignatureButton;
+        console.log("3 editorSignatureButton: ", editorSignatureButton)
         if (editorSignatureButton && AppOptions.get("enableSignatureEditor")) {
           editorSignatureButton.parentElement.hidden = false;
         }
@@ -591,6 +595,7 @@ const PDFViewerApplication = {
           eventBus
         );
       } else {
+        console.log("4 annotationEditorMode: ", annotationEditorMode)
         for (const id of ["editorModeButtons", "editorModeSeparator"]) {
           document.getElementById(id)?.classList.add("hidden");
         }

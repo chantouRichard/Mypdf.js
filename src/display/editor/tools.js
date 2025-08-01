@@ -1198,6 +1198,28 @@ class AnnotationEditorUIManager {
     callback();
   }
 
+  sendMessageToVue() {
+    const selection = window.getSelection();
+    const selectedText = selection ? selection.toString() : "";
+    const textLayer = document.querySelector(".textLayer");
+    const nodes = textLayer ? textLayer.childNodes : [];
+    nodes.forEach(node => {
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.textContent.includes("摘要") || node.textContent.includes("Abstract")) {
+          console.log("找到包含摘要的元素：", node);
+          console.log("元素的位置：", node.getBoundingClientRect());
+        }
+      }
+    });
+    window.parent.postMessage(
+      {
+        type: "pdfjs-ai-assist",
+        text: selectedText,
+      },
+      "*"
+    );
+  }
+
   commentSelection(methodOfCreation = "") {
     this.highlightSelection(methodOfCreation, /* comment */ true);
   }

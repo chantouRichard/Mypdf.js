@@ -319,6 +319,72 @@ if (
 } else {
   document.addEventListener("DOMContentLoaded", webViewerLoad, true);
 }
+document.addEventListener("mouseup", () => {
+  const selection = window.getSelection();
+  const selectedText = selection.toString().trim();
+  if (selectedText) {
+    const range = selection.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    showCustomMenu(rect.left, rect.top, selectedText);
+  }
+});
+
+// let currentMenu = null;
+
+// function showCustomMenu(x, y, text) {
+//   // 清除已有菜单
+//   if (currentMenu) {
+//     currentMenu.remove();
+//     document.removeEventListener("click", handleOutsideClick);
+//   }
+
+//   const menu = document.createElement("div");
+//   menu.className = "custom-text-menu";
+//   menu.style.position = "absolute";
+//   menu.style.top = `${y + window.scrollY}px`;
+//   menu.style.left = `${x + window.scrollX}px`;
+//   menu.style.background = "#fff";
+//   menu.style.border = "1px solid #ccc";
+//   menu.style.padding = "8px";
+//   menu.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.2)";
+//   menu.style.zIndex = 9999;
+//   menu.style.borderRadius = "6px";
+
+//   const btn = document.createElement("button");
+//   btn.textContent = "AI分析";
+//   btn.style.padding = "4px 8px";
+//   btn.style.fontSize = "13px";
+//   btn.onclick = () => {
+//     console.log(`分析文本: ${text}`);
+//     removeMenu();
+//   };
+//   menu.appendChild(btn);
+
+//   document.body.appendChild(menu);
+//   currentMenu = menu;
+
+//   // 延迟绑定点击事件，防止立即触发
+//   setTimeout(() => {
+//     document.addEventListener("click", handleOutsideClick);
+//   }, 10);
+// }
+
+// function removeMenu() {
+//   console.log("removeMenu")
+//   if (currentMenu) {
+//     currentMenu.remove();
+//     currentMenu = null;
+//     document.removeEventListener("click", handleOutsideClick);
+//   }
+// }
+
+// function handleOutsideClick(e) {
+//   console.log("handleOutsideClick")
+//   if (currentMenu && !currentMenu.contains(e.target)) {
+//     removeMenu();
+//   }
+// }
+
 
 export {
   PDFViewerApplication,
